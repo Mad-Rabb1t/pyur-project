@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+catalog:
+  base-url: ${CATALOG_BASE_URL:http://localhost:8081}
+
+idempotency:
+  cleanup:
+    cron: "0 0 * * * *"
+    expires-after: PT24H
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/orders
+    username: ${DB_USER:app}
+    password: ${DB_PASSWORD:secret}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
